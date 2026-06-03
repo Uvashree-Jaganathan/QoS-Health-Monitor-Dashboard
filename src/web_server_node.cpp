@@ -668,11 +668,8 @@ private:
     out << "\"camera_age_seconds\":" << age_json(state.last_camera) << ",";
     out << "\"network_status\":\"" << escape_json(state.network_status) << "\",";
     out << "\"network_reason\":\"" << escape_json(state.network_reason) << "\",";
-    out << "\"network_distance\":\"" <<
-      escape_json(network_reason_value(state.network_reason, "DISTANCE_FROM_BASE")) << "\",";
     out << "\"network_wifi\":\"" << escape_json(network_state_value(state.network_reason, "WIFI")) << "\",";
     out << "\"network_lte\":\"" << escape_json(network_state_value(state.network_reason, "LTE")) << "\",";
-    out << "\"network_starlink\":\"" << escape_json(network_state_value(state.network_reason, "STARLINK")) << "\",";
     out << "\"network_active\":\"" << escape_json(network_state_value(state.network_reason, "ACTIVE_CONNECTION")) << "\",";
     out << "\"network_class\":\"" << status_class(state.network_status) << "\",";
     out << "\"network_age_seconds\":" << age_json(state.last_network) << ",";
@@ -884,13 +881,11 @@ private:
       <article class="panel wide">
         <h2>Network</h2>
         <div id="networkStatus" class="value">--</div>
-        <div id="networkDistance" class="subvalue">Distance from base: --</div>
         <div id="networkActive" class="subvalue">Active connection: --</div>
         <div id="networkAge" class="subvalue">Age: --</div>
         <div class="metric-row network-row">
           <div class="metric"><strong>WiFi</strong><span id="networkWifi">--</span></div>
           <div class="metric"><strong>LTE</strong><span id="networkLte">--</span></div>
-          <div class="metric"><strong>Starlink</strong><span id="networkStarlink">--</span></div>
         </div>
       </article>
       <article class="panel wide">
@@ -965,12 +960,10 @@ private:
       batteryAge: document.getElementById('batteryAge'),
       batteryFill: document.getElementById('batteryFill'),
       networkStatus: document.getElementById('networkStatus'),
-      networkDistance: document.getElementById('networkDistance'),
       networkActive: document.getElementById('networkActive'),
       networkAge: document.getElementById('networkAge'),
       networkWifi: document.getElementById('networkWifi'),
       networkLte: document.getElementById('networkLte'),
-      networkStarlink: document.getElementById('networkStarlink'),
       nodeControlStatus: document.getElementById('nodeControlStatus'),
       nodeRows: document.getElementById('nodeRows')
     };
@@ -1020,12 +1013,10 @@ private:
       fields.batteryFill.style.width = `${Math.max(0, Math.min(100, Number(data.battery_percentage || 0)))}%`;
       fields.networkStatus.textContent = data.network_status;
       setClass(fields.networkStatus, data.network_class);
-      fields.networkDistance.textContent = `Distance from base: ${data.network_distance}`;
       fields.networkActive.textContent = `Active connection: ${data.network_active}`;
       fields.networkAge.textContent = `Age: ${fmt(data.network_age_seconds, ' s')}`;
       fields.networkWifi.textContent = data.network_wifi;
       fields.networkLte.textContent = data.network_lte;
-      fields.networkStarlink.textContent = data.network_starlink;
 
       fields.nodeRows.innerHTML = data.nodes.map((node) => {
         const cls = node.status === 'OK' ? 'ok' : (node.status === 'DEREGISTERED' ? 'warn' : 'danger');
